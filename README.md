@@ -147,7 +147,7 @@ This will show you how FocusFlow AI processes different notifications across var
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/focusflow-ai.git
+git clone https://github.com/saipraveen-k/focusflow-ai.git
 cd focusflow-ai
 
 # 2. Start MongoDB
@@ -461,8 +461,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Support
 
 - **Documentation**: Check the `/docs` folder for detailed guides
-- **Issues**: Report bugs on [GitHub Issues](https://github.com/yourusername/focusflow-ai/issues)
-- **Discussions**: Join our [community discussions](https://github.com/yourusername/focusflow-ai/discussions)
+- **Issues**: Report bugs on [GitHub Issues](https://github.com/saipraveen-k/focusflow-ai/issues)
 - **Email**: contact@focusflow.ai
 
 ---
