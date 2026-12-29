@@ -231,4 +231,4 @@ if __name__ == '__main__':
     else:
         print("Warning: Model not loaded. Please train the model first using train_model.py")
     
-    app.run(host='0.0.0.0', port=5001, debug=True)
+    app.run(port=5001, debug=os.getenv('FLASK_DEBUG') == '1')

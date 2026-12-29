@@ -257,16 +257,15 @@ Notification → Context Engine → ML Prediction → Rule Engine → Decision
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/auth/register` | Register new user |
-| POST | `/api/auth/login` | Login user |
-| POST | `/api/auth/logout` | Logout user |
-| GET | `/api/auth/me` | Get current user |
+| POST | `/api/users/register` | Register new user |
+| POST | `/api/users/login` | Login user |
+| GET | `/api/users/profile` | Get current user |
 
 ### Notifications
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/notifications/process` | Process notification |
+| POST | `/api/notifications` | Process notification |
 | GET | `/api/notifications` | Get notification history |
 | POST | `/api/notifications/:id/feedback` | Submit feedback |
 
@@ -283,7 +282,7 @@ Notification → Context Engine → ML Prediction → Rule Engine → Decision
 
 ```bash
 # Process a notification
-curl -X POST http://localhost:5000/api/notifications/process \
+curl -X POST http://localhost:5000/api/notifications \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -d '{
