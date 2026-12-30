@@ -37,4 +37,4 @@ jobs:
           cache: npm
           cache-dependency-path: client/package-lock.json
       - run: npm ci
-      - run: CI=false npm run build
+      - run: npm run build
