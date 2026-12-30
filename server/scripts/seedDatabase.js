@@ -129,6 +129,12 @@ async function seedDatabase() {
     await mongoose.connect(process.env.MONGODB_URI);
     
     console.log('Clearing existing data...');
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Refusing to add demo accounts in production.');
+    }
+    if ((await User.exists({})) && !process.argv.includes('--reset')) {
+      throw new Error('This database already has users. Run "node scripts/seedDatabase.js --reset" to erase it and add demo data.');
+    }
     await User.deleteMany({});
     await Notification.deleteMany({});
     

@@ -6,6 +6,9 @@ const ActivityLog = require('../models/ActivityLog');
 const DecisionEngine = require('../services/decisionEngine');
 const ContextEngine = require('../services/contextEngine');
 const mongoose = require('mongoose');
+const requireUser = require('../middleware/auth');
+
+router.use(requireUser);
 
 const decisionEngine = new DecisionEngine();
 const contextEngine = new ContextEngine();
@@ -13,8 +16,8 @@ const contextEngine = new ContextEngine();
 // POST /api/notifications - Receive and process a new notification
 router.post('/', async (req, res) => {
   try {
+    const { userId } = req;
     const {
-      userId,
       app,
       sender,
       message,
@@ -23,10 +26,10 @@ router.post('/', async (req, res) => {
     } = req.body;
 
     // Validate required fields
-    if (!userId || !app || !sender || !message) {
+    if (!app || !sender || !message) {
       return res.status(400).json({
         success: false,
-        error: 'Missing required fields: userId, app, sender, message'
+        error: 'Missing required fields: app, sender, message'
       });
     }
 
@@ -125,14 +128,8 @@ router.post('/', async (req, res) => {
 // GET /api/notifications - Get user's notifications
 router.get('/', async (req, res) => {
   try {
-    const { userId, limit = 50, skip = 0, decision, activity } = req.query;
-
-    if (!userId) {
-      return res.status(400).json({
-        success: false,
-        error: 'userId is required'
-      });
-    }
+    const { userId } = req;
+    const { limit = 50, skip = 0, decision, activity } = req.query;
 
     const filter = { userId };
     if (decision) filter.decision = decision;
@@ -169,14 +166,8 @@ router.get('/', async (req, res) => {
 // GET /api/notifications/stats - Get notification statistics
 router.get('/stats', async (req, res) => {
   try {
-    const { userId, period = '24h' } = req.query;
-
-    if (!userId) {
-      return res.status(400).json({
-        success: false,
-        error: 'userId is required'
-      });
-    }
+    const { userId } = req;
+    const { period = '24h' } = req.query;
 
     const user = await User.findById(userId);
     if (!user) {
@@ -211,7 +202,7 @@ router.get('/stats', async (req, res) => {
     const stats = await Notification.aggregate([
       {
         $match: {
-          userId: mongoose.Types.ObjectId(userId),
+          userId: new mongoose.Types.ObjectId(userId),
           timestamp: { $gte: startTime }
         }
       },
@@ -228,7 +219,7 @@ router.get('/stats', async (req, res) => {
     const appStats = await Notification.aggregate([
       {
         $match: {
-          userId: mongoose.Types.ObjectId(userId),
+          userId: new mongoose.Types.ObjectId(userId),
           timestamp: { $gte: startTime }
         }
       },
@@ -260,9 +251,10 @@ router.get('/stats', async (req, res) => {
       avgConfidence: 0
     };
 
+    const statNames = { SHOW: 'shown', DELAY: 'delayed', BLOCK: 'blocked' };
     stats.forEach(stat => {
       formattedStats.total += stat.count;
-      formattedStats[stat._id.toLowerCase()] = stat.count;
+      formattedStats[statNames[stat._id]] = stat.count;
     });
 
     // Calculate productivity score
@@ -302,7 +294,7 @@ router.post('/:id/feedback', async (req, res) => {
       });
     }
 
-    const notification = await Notification.findById(id);
+    const notification = await Notification.findOne({ _id: id, userId: req.userId });
     if (!notification) {
       return res.status(404).json({
         success: false,
@@ -339,14 +331,7 @@ router.post('/:id/feedback', async (req, res) => {
 // POST /api/notifications/process-delayed - Process delayed notifications
 router.post('/process-delayed', async (req, res) => {
   try {
-    const { userId } = req.body;
-
-    if (!userId) {
-      return res.status(400).json({
-        success: false,
-        error: 'userId is required'
-      });
-    }
+    const { userId } = req;
 
     const now = new Date();
     const delayedNotifications = await Notification.find({

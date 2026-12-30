@@ -175,11 +175,13 @@ const Login = () => {
           </div>
 
           {/* Demo Account Info */}
-          <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <p className="text-sm font-medium text-blue-900 mb-2">Demo Account:</p>
-            <p className="text-xs text-blue-700">Email: demo@focusflow.ai</p>
-            <p className="text-xs text-blue-700">Password: demo123</p>
-          </div>
+          {import.meta.env.DEV && (
+            <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+              <p className="text-sm font-medium text-blue-900 mb-2">Demo account, after running the seed script:</p>
+              <p className="text-xs text-blue-700">Email: demo@focusflow.ai</p>
+              <p className="text-xs text-blue-700">Password: demo123</p>
+            </div>
+          )}
         </div>
 
         {/* Features */}

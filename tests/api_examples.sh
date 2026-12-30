@@ -84,7 +84,7 @@ test_auth() {
     
     # Register new user
     print_info "Registering new test user..."
-    RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/auth/register" \
+    RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/users/register" \
         -H "Content-Type: application/json" \
         -d '{
             "username": "test_user",
@@ -104,7 +104,7 @@ test_auth() {
     
     # Login with demo user
     print_info "Logging in with demo user..."
-    RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/auth/login" \
+    RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/users/login" \
         -H "Content-Type: application/json" \
         -d '{
             "email": "demo@focusflow.ai",
@@ -125,7 +125,7 @@ test_auth() {
     
     # Get current user
     print_info "Getting current user profile..."
-    RESPONSE=$(curl -s -w "\n%{http_code}" "$BASE_URL/api/auth/me" \
+    RESPONSE=$(curl -s -w "\n%{http_code}" "$BASE_URL/api/users/profile" \
         -H "Authorization: Bearer $AUTH_TOKEN")
     HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
     BODY=$(echo "$RESPONSE" | head -n-1)
@@ -197,7 +197,7 @@ test_notifications() {
     
     # Process a notification (study mode - should block social media)
     print_info "Processing Instagram notification during study mode..."
-    RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/notifications/process" \
+    RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/notifications" \
         -H "Authorization: Bearer $AUTH_TOKEN" \
         -H "Content-Type: application/json" \
         -d '{
@@ -217,7 +217,7 @@ test_notifications() {
     
     # Process a notification (study mode - should show educational content)
     print_info "Processing WhatsApp notification from teacher during study mode..."
-    RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/notifications/process" \
+    RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL/api/notifications" \
         -H "Authorization: Bearer $AUTH_TOKEN" \
         -H "Content-Type: application/json" \
         -d '{
