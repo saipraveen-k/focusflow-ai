@@ -139,7 +139,7 @@ This will show you how FocusFlow AI processes different notifications across var
 | Requirement | Version | Purpose |
 |-------------|---------|---------|
 | Node.js | 16+ | Backend & Frontend |
-| Python | 3.8+ | ML Model |
+| Python | 3.9 to 3.11 | ML Model |
 | MongoDB | 4.4+ | Database |
 | Git | Latest | Version Control |
 
